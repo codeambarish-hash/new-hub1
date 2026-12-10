@@ -1,0 +1,6 @@
+{
+  "name": "Team Hub",
+  "description": "One workspace. Every team. Collaborate across tasks, real-time chat, shared files, and expense splitting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

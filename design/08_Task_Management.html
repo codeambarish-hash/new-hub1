@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management — Team Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d42c840b093f81b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet-dark': '#8B5CF6',
+        'brand-violet-light': '#7C3AED',
+        'brand-indigo': '#6366F1',
+        'brand-cyan-dark': '#22D3EE',
+        'brand-cyan-light': '#0891B2',
+        'success': '#10B981',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'primary-10': '#25005A',
+        'primary-20': '#3F008E',
+        'primary-40': '#732EE4',
+        'primary-80': '#D2BBFF',
+        'primary-90': '#EADDFF',
+        'primary-95': '#F7EDFF',
+        'secondary-10': '#07006C',
+        'secondary-30': '#2F2EBE',
+        'secondary-90': '#E1E0FF',
+        'tertiary-10': '#001F28',
+        'tertiary-30': '#004E61',
+        'tertiary-90': '#B7EAFF',
+        'neutral-10': '#0B1C30',
+        'neutral-20': '#213145',
+        'neutral-80': '#B7C8E1',
+        'neutral-90': '#D3E4FE',
+        'neutral-95': '#EAF1FF',
+        'error-10': '#410002',
+        'error-40': '#BA1A1A',
+        'error-90': '#FFDAD6',
+        'light-background': '#F6F7FC',
+        'light-surface': '#FFFFFF',
+        'light-surface-container': '#EFF1F9',
+        'light-primary': '#7C3AED',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#494BD6',
+        'light-on-secondary': '#FFFFFF',
+        'light-accent': '#0891B2',
+        'light-on-accent': '#1E1E1E',
+        'light-on-surface': '#17172A',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#CBD5E1',
+        'dark-background': '#090B16',
+        'dark-surface': '#111529',
+        'dark-surface-container': '#181D38',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#090B16',
+        'dark-secondary': '#6366F1',
+        'dark-on-secondary': '#06070E',
+        'dark-accent': '#22D3EE',
+        'dark-on-accent': '#090B16',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-outline': '#2A3154',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Desktop Sidebar (Identical Shell) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 min-h-screen bg-light-surface/80 dark:bg-dark-surface/80 backdrop-blur-xl border-r border-light-outline/80 dark:border-dark-outline p-gutter-md justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm">
+          <a href="../onboarding/Onboarding.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+            </div>
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">TEAM HUB</span>
+          </a>
+        </div>
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../team-workspace/TeamWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">My Teams</span>
+          </a>
+          <a href="../task-management/TaskManagement.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-primary-80 font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+            <span data-design-text-token="label-lg">Tasks</span>
+          </a>
+          <a href="../chat/Chat.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Chat</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs pt-gutter-md border-t border-light-outline/60 dark:border-dark-outline/60">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8BiPqZGUG9mXkhfZiRRW-9WvbeeeOpMOWLI2pDC6Msw9V-SaTzIf_PA1l1aPaJcB19Vg1QZACe4Lmdvn_BLfHcoxI2TXL38eK7qTxtlo405QUgxoPuLG1aAGkObEqAgqa8xBw2lAKIfOq4P65U-yEEw7a35VtboOq6paWnXSovpUTzORzWesF9oewTIqy9Rfx4a4dveWKj0cp6uXh53QdsvxzRuCiR4fr5E4jMb_8_xnnBYE" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="ae2e365713b3dab4===../../images/avatar_alex.jpg">
+        <div class="min-w-0 flex-1">
+          <p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-lg">Alex Rivera</p>
+          <p class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Team Owner</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Tasks Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+      <header class="sticky top-0 z-20 bg-light-surface/75 dark:bg-dark-surface/75 backdrop-blur-xl border-b border-light-outline/80 dark:border-dark-outline px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <h1 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Task Management</h1>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;new-task-modal&#39;).showModal()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Create Task</span>
+          </button>
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-10 h-10 rounded bg-light-surface-container/80 dark:bg-dark-surface-container/80 border border-light-outline dark:border-dark-outline flex items-center justify-center">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- View Switcher: Kanban / List / Calendar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="inline-flex rounded bg-light-surface/80 dark:bg-dark-surface/80 border border-light-outline dark:border-dark-outline p-gutter-xs" role="tablist">
+            <button type="button" onclick="switchTaskView(&#39;kanban&#39;)" data-view-btn="kanban" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Kanban</button>
+            <button type="button" onclick="switchTaskView(&#39;list&#39;)" data-view-btn="list" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-lg">List</button>
+            <button type="button" onclick="switchTaskView(&#39;calendar&#39;)" data-view-btn="calendar" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-lg">Calendar</button>
+          </div>
+          <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Sprint 3 · 4 columns</span>
+        </div>
+
+        <!-- Kanban View -->
+        <section id="view-kanban" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-start">
+          <!-- To Do -->
+          <div class="rounded-lg bg-light-surface/60 dark:bg-dark-surface/60 border border-light-outline/80 dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md" data-design-text-token="title-md">To Do</h2>
+              <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">2</span>
+            </div>
+            <article class="rounded-md bg-light-surface/90 dark:bg-dark-surface-container/90 border border-light-outline/80 dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-error/15 text-error-40 dark:text-error-90 font-label text-label-sm">Urgent</span>
+                <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Dec 12</span>
+              </div>
+              <h3 class="font-label text-label-lg" data-design-text-token="label-lg">Finalize telemetry WebSocket schema</h3>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8BiPqZGUG9mXkhfZiRRW-9WvbeeeOpMOWLI2pDC6Msw9V-SaTzIf_PA1l1aPaJcB19Vg1QZACe4Lmdvn_BLfHcoxI2TXL38eK7qTxtlo405QUgxoPuLG1aAGkObEqAgqa8xBw2lAKIfOq4P65U-yEEw7a35VtboOq6paWnXSovpUTzORzWesF9oewTIqy9Rfx4a4dveWKj0cp6uXh53QdsvxzRuCiR4fr5E4jMb_8_xnnBYE" alt="Alex" class="w-6 h-6 rounded-full object-cover" data-stitch-original-src="ae2e365713b3dab4===../../images/avatar_alex.jpg">
+                <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Backend</span>
+              </div>
+            </article>
+            <article class="rounded-md bg-light-surface/90 dark:bg-dark-surface-container/90 border border-light-outline/80 dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-accent/15 text-light-accent dark:text-dark-accent font-label text-label-sm">Medium</span>
+                <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Dec 15</span>
+              </div>
+              <h3 class="font-label text-label-lg" data-design-text-token="label-lg">Prepare hardware BOM sheet</h3>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBODsQKvzCoLsx2_zgNzGcETyJkG6peSu5hsvKzTSCuxzzsFE230lHHCevPZcNLho3bb6p1Uf--rJMAkkOizsN1kx2ybCoXKB_6f-gtE58e0o7lEEr3w3-fzZ7R6b-aZPSBksf7CImUkX3okeHHAoqVtjNU2JE8i3EvNUBr2JOK8sbcs4Mdegpxv3xc-IlvgWPDw3_iu02NBJUP8E95anRRCfUv52djd5oOBGxYblA70QMg77s" alt="Priya" class="w-6 h-6 rounded-full object-cover" data-stitch-original-src="1d062ce0c98cf9ef===../../images/avatar_priya.jpg">
+                <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Hardware</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- In Progress -->
+          <div class="rounded-lg bg-light-surface/60 dark:bg-dark-surface/60 border border-light-outline/80 dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md" data-design-text-token="title-md">In Progress</h2>
+              <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">1</span>
+            </div>
+            <article class="rounded-md bg-light-surface/90 dark:bg-dark-surface-container/90 border border-light-outline/80 dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-warning/15 text-warning font-label text-label-sm">High</span>
+                <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Dec 13</span>
+              </div>
+              <h3 class="font-label text-label-lg" data-design-text-token="label-lg">Design glassmorphism pitch deck</h3>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface overflow-hidden">
+                <div class="w-3/4 h-full bg-light-primary dark:bg-dark-primary"></div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnKydpb6rp9SaE00Sy1ltPtteWfMo0xOU9wj82BMD70FDrHoyowatsFgqT79pEoSIMOjqTNYRZXH6PMu3Arb3IhvJVvLZIQhKNOkkeqAxxg1WEtBBTGIjE5lSUwMj-ycIWJiYslbzZL4vHRZVoAj9mSl994ibglcr3GK0jBgm8L4ye6TTNrRX4DaNVu-uH78GYHnYfSpxGSMjnOuDGWmzNdsveQQNQ7BlHBZamwPx0JmKLgkg" alt="Maya" class="w-6 h-6 rounded-full object-cover" data-stitch-original-src="74e0da9c39c8e8ab===../../images/avatar_maya.jpg">
+                <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">75%</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Review -->
+          <div class="rounded-lg bg-light-surface/60 dark:bg-dark-surface/60 border border-light-outline/80 dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md" data-design-text-token="title-md">Review</h2>
+              <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">1</span>
+            </div>
+            <article class="rounded-md bg-light-surface/90 dark:bg-dark-surface-container/90 border border-light-outline/80 dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary/15 text-light-primary dark:text-primary-80 font-label text-label-sm">Low</span>
+                <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Dec 11</span>
+              </div>
+              <h3 class="font-label text-label-lg" data-design-text-token="label-lg">Verify 60Hz rover telemetry</h3>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSLdNdMnIE2A4eUSOT5k_bQXUpKEkNTbtXY_x9qCrkL4QwGWo13JAof-5jEXgOHBWosk55oSSNupYlo2gUc5cuVS-V3fl0ApiiC4THIS1WXYn-cMEPudm5M_YFL_oH4O4C1AZ9vAk54TVQ5GCDFjBz0Y4MMl-ptqKPIGEu0jklxibTFwuX6Ff5QCfKU6Bk-Pko4-rTS5kVgZmG6vT-ZvgdprR2565ggsHY_GgQVCRFILXfdqjuaA" alt="Jordan" class="w-6 h-6 rounded-full object-cover" data-stitch-original-src="17668db5df9527fb===../../images/avatar_jordan.jpg">
+                <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">QA</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Completed -->
+          <div class="rounded-lg bg-light-surface/60 dark:bg-dark-surface/60 border border-light-outline/80 dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md" data-design-text-token="title-md">Completed</h2>
+              <span class="font-mono text-label-sm text-success tabular-nums">1</span>
+            </div>
+            <article class="rounded-md bg-light-surface/90 dark:bg-dark-surface-container/90 border border-light-outline/80 dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm">Done</span>
+                <span class="font-mono text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Dec 10</span>
+              </div>
+              <h3 class="font-label text-label-lg line-through" data-design-text-token="label-lg">Set up LocalStorage state</h3>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8BiPqZGUG9mXkhfZiRRW-9WvbeeeOpMOWLI2pDC6Msw9V-SaTzIf_PA1l1aPaJcB19Vg1QZACe4Lmdvn_BLfHcoxI2TXL38eK7qTxtlo405QUgxoPuLG1aAGkObEqAgqa8xBw2lAKIfOq4P65U-yEEw7a35VtboOq6paWnXSovpUTzORzWesF9oewTIqy9Rfx4a4dveWKj0cp6uXh53QdsvxzRuCiR4fr5E4jMb_8_xnnBYE" alt="Alex" class="w-6 h-6 rounded-full object-cover" data-stitch-original-src="ae2e365713b3dab4===../../images/avatar_alex.jpg">
+                <span class="font-mono text-label-sm text-success">100%</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- List View -->
+        <section id="view-list" class="hidden rounded-lg bg-light-surface/80 dark:bg-dark-surface/75 border border-light-outline/80 dark:border-dark-outline p-gutter-lg">
+          <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Compact list view showing all 5 Sprint 3 tasks sorted by due date.</p>
+        </section>
+
+        <!-- Calendar View -->
+        <section id="view-calendar" class="hidden rounded-lg bg-light-surface/80 dark:bg-dark-surface/75 border border-light-outline/80 dark:border-dark-outline p-gutter-lg">
+          <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">December 2026 sprint calendar — Demo Day Pitch on Dec 14.</p>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-xl border-t border-light-outline dark:border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-around">
+      <a href="../main-dashboard/MainDashboard.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted dark:text-dark-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Overview</span>
+      </a>
+      <a href="../task-management/TaskManagement.html" class="flex flex-col items-center gap-0.5 text-light-primary dark:text-primary-80">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_box</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Tasks</span>
+      </a>
+      <a href="../chat/Chat.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted dark:text-dark-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Chat</span>
+      </a>
+      <a href="../team-workspace/TeamWorkspace.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-muted dark:text-dark-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Team</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Create Task Modal -->
+  <dialog id="new-task-modal" class="rounded-xl bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-xl border border-light-outline dark:border-dark-outline p-gutter-lg max-w-md w-full text-light-on-surface dark:text-dark-on-surface shadow-xl backdrop:bg-dark-background/70">
+    <header class="flex items-center justify-between mb-gutter-md">
+      <h2 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Create New Task</h2>
+      <button type="button" onclick="document.getElementById(&#39;new-task-modal&#39;).close()" aria-label="Close" class="p-1 text-light-on-surface-muted dark:text-dark-on-surface-muted">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+      <input type="text" placeholder="Task title" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline font-body text-body-md">
+      <select class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline font-body text-body-md">
+        <option>Priority: Urgent</option>
+        <option>Priority: High</option>
+        <option>Priority: Medium</option>
+        <option>Priority: Low</option>
+      </select>
+    </div>
+    <footer class="flex justify-end gap-gutter-sm">
+      <button type="button" onclick="document.getElementById(&#39;new-task-modal&#39;).close()" class="px-gutter-md py-gutter-sm rounded border border-light-outline dark:border-dark-outline font-label text-label-lg">Cancel</button>
+      <button type="button" onclick="document.getElementById(&#39;new-task-modal&#39;).close()" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Save Task</button>
+    </footer>
+  </dialog>
+
+  <script>
+    function applyTheme(mode) {
+      var html = document.documentElement;
+      if (mode === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
+      var icon = document.getElementById('theme-icon');
+      if (icon) icon.textContent = mode === 'dark' ? 'light_mode' : 'dark_mode';
+    }
+    function toggleTheme() {
+      var isDark = document.documentElement.classList.contains('dark');
+      var next = isDark ? 'light' : 'dark';
+      try { localStorage.setItem('teamhub_theme', next); } catch (e) {}
+      applyTheme(next);
+    }
+    (function() {
+      var saved = 'dark';
+      try { saved = localStorage.getItem('teamhub_theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+    })();
+    function switchTaskView(view) {
+      ['kanban', 'list', 'calendar'].forEach(function(v) {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+      document.querySelectorAll('[data-view-btn]').forEach(function(btn) {
+        var active = btn.getAttribute('data-view-btn') === view;
+        btn.className = active
+          ? 'px-gutter-md py-gutter-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg'
+          : 'px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-muted dark:text-dark-on-surface-muted font-label text-label-lg';
+      });
+    }
+  </script>
+
+
+</body></html>

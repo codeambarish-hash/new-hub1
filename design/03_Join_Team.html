@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Team — Team Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d42c840b093f81b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet-dark': '#8B5CF6',
+        'brand-violet-light': '#7C3AED',
+        'brand-indigo': '#6366F1',
+        'brand-cyan-dark': '#22D3EE',
+        'brand-cyan-light': '#0891B2',
+        'success': '#10B981',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'primary-10': '#25005A',
+        'primary-20': '#3F008E',
+        'primary-40': '#732EE4',
+        'primary-80': '#D2BBFF',
+        'primary-90': '#EADDFF',
+        'primary-95': '#F7EDFF',
+        'secondary-10': '#07006C',
+        'secondary-30': '#2F2EBE',
+        'secondary-90': '#E1E0FF',
+        'tertiary-10': '#001F28',
+        'tertiary-30': '#004E61',
+        'tertiary-90': '#B7EAFF',
+        'neutral-10': '#0B1C30',
+        'neutral-20': '#213145',
+        'neutral-80': '#B7C8E1',
+        'neutral-90': '#D3E4FE',
+        'neutral-95': '#EAF1FF',
+        'error-10': '#410002',
+        'error-40': '#BA1A1A',
+        'error-90': '#FFDAD6',
+        'light-background': '#F6F7FC',
+        'light-surface': '#FFFFFF',
+        'light-surface-container': '#EFF1F9',
+        'light-primary': '#7C3AED',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#494BD6',
+        'light-on-secondary': '#FFFFFF',
+        'light-accent': '#0891B2',
+        'light-on-accent': '#1E1E1E',
+        'light-on-surface': '#17172A',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#CBD5E1',
+        'dark-background': '#090B16',
+        'dark-surface': '#111529',
+        'dark-surface-container': '#181D38',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#090B16',
+        'dark-secondary': '#6366F1',
+        'dark-on-secondary': '#06070E',
+        'dark-accent': '#22D3EE',
+        'dark-on-accent': '#090B16',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-outline': '#2A3154',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 80% 15%, rgba(34, 211, 238, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.12) 0%, transparent 45%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body ambient-bg transition-colors duration-surface-enter">
+  <div class="min-h-screen flex flex-col max-w-4xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg">
+    <header class="flex items-center justify-between gap-gutter-md pb-gutter-lg">
+      <a href="../onboarding/Onboarding.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface/80 dark:bg-dark-surface/80 backdrop-blur-md border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to Onboarding</span>
+      </a>
+
+      <div class="inline-flex items-center rounded bg-light-surface/80 dark:bg-dark-surface/80 backdrop-blur-md border border-light-outline/80 dark:border-dark-outline p-gutter-xs" role="group" aria-label="Theme switcher">
+        <button type="button" onclick="setTheme(&#39;light&#39;)" data-theme-btn="light" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-label="Light mode">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+        </button>
+        <button type="button" onclick="setTheme(&#39;dark&#39;)" data-theme-btn="dark" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary" aria-label="Dark mode">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+      <div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Join a Team</h1>
+        <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted mt-gutter-xs" data-design-text-token="body-md">
+          Enter your 6-digit team code, scan a QR code, or accept a workspace invitation.
+        </p>
+      </div>
+
+      <!-- Method Tabs -->
+      <div class="flex flex-wrap gap-gutter-sm" role="tablist" aria-label="Join methods">
+        <button type="button" role="tab" aria-selected="true" onclick="switchJoinTab(&#39;code&#39;)" data-join-tab="code" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">6-Digit Code</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" onclick="switchJoinTab(&#39;qr&#39;)" data-join-tab="qr" class="px-gutter-md py-gutter-sm rounded bg-light-surface/80 dark:bg-dark-surface/80 border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Scan QR Code</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" onclick="switchJoinTab(&#39;invite&#39;)" data-join-tab="invite" class="px-gutter-md py-gutter-sm rounded bg-light-surface/80 dark:bg-dark-surface/80 border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Accept Invitation</span>
+        </button>
+      </div>
+
+      <!-- Main Join Glass Card -->
+      <section class="rounded-xl bg-light-surface/85 dark:bg-dark-surface/80 backdrop-blur-xl border border-light-outline/80 dark:border-dark-outline p-gutter-lg md:p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+        <!-- Tab 1: 6-Digit Code -->
+        <div id="tab-code" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Enter 6-digit team code</h2>
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Try demo code <span class="font-mono text-light-accent dark:text-dark-accent">482910</span> (Nova Robotics) or any code you created.</p>
+            </div>
+            <button type="button" onclick="pasteDemoCode()" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_paste</span>
+              <span data-design-text-token="label-sm">Paste Demo Code</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm justify-start" aria-label="Six digit team code">
+            <input type="text" maxlength="1" inputmode="numeric" value="4" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono text-headline-md rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+            <input type="text" maxlength="1" inputmode="numeric" value="8" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono text-headline-md rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+            <input type="text" maxlength="1" inputmode="numeric" value="2" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono text-headline-md rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+            <input type="text" maxlength="1" inputmode="numeric" value="9" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono text-headline-md rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+            <input type="text" maxlength="1" inputmode="numeric" value="1" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono text-headline-md rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+            <input type="text" maxlength="1" inputmode="numeric" value="0" class="otp-box w-11 h-12 sm:w-12 sm:h-14 text-center font-mono text-headline-md rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+          </div>
+        </div>
+
+        <!-- Tab 2: QR Scanner -->
+        <div id="tab-qr" class="hidden flex flex-col items-center text-center gap-gutter-md py-gutter-md">
+          <div class="w-40 h-40 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border-2 border-dashed border-light-accent dark:border-dark-accent flex flex-col items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[48px] text-light-accent dark:text-dark-accent" aria-hidden="true">qr_code_scanner</span>
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Camera preview</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-md" data-design-text-token="body-md">
+            Point your device camera at a Team Hub QR code or switch to the 6-digit code tab.
+          </p>
+        </div>
+
+        <!-- Tab 3: Accept Invitation -->
+        <div id="tab-invite" class="hidden flex flex-col gap-gutter-md">
+          <div class="rounded-lg bg-light-surface-container/80 dark:bg-dark-surface-container/80 border border-light-outline dark:border-dark-outline p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4xrwwq6-3Iez7YadVZjJDYtttV_21wSLYw23SOPC3tgvlMB9WGuc-32So8_z0T-5OANeVo3mq_QumfRdeYc7N7RjFKPqL97arPPHQG0jwm6hfm2BBg1I6hmkNEk6L-uygi6iCn1xsPzcYRFxvwrr1obuILEc56B4IyoLUw1DVoE2kspb0J68rOl4f6TjEBKyCQIP_ycONkPgVEjvVrfQmWmo4HnFeDNOdYv3Jj4XYjyL-EYEkSEQL" alt="Nova Robotics" class="w-12 h-12 rounded-md object-cover" data-stitch-original-src="20c61a5662277b69===../../images/team_logo_nova.jpg">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Nova Robotics</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Invited by Alex Rivera · Code 482-910</p>
+              </div>
+            </div>
+            <button type="button" onclick="joinWithCode(&#39;482910&#39;)" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Accept Invite</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Member Profile Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-md border-t border-light-outline/60 dark:border-dark-outline/60">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Your display name *</span>
+            <input id="join-name" type="text" placeholder="e.g., Maya Chen" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Email (optional)</span>
+            <input id="join-email" type="email" placeholder="maya@design.edu" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+          </label>
+        </div>
+
+        <!-- Status Feedback States -->
+        <div id="join-status-error" class="hidden rounded-md bg-error/15 border border-error/40 p-gutter-md flex items-center gap-gutter-sm text-error-40 dark:text-error-90">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Invalid team code or missing display name. Please check the 6-digit code in this browser.</span>
+        </div>
+
+        <div id="join-status-success" class="hidden rounded-md bg-success/15 border border-success/40 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm text-success">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+            <span id="join-success-text" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Joined Nova Robotics as Member!</span>
+          </div>
+          <a href="../main-dashboard/MainDashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Open Dashboard</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Primary Action + Prototype Note -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-sm">
+          <p class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-md" data-design-text-token="label-sm">
+            Note: Team codes are stored locally in this prototype and can only be resolved in the same browser environment.
+          </p>
+          <button type="button" onclick="handleJoinSubmit()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Join Team</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function applyTheme(mode) {
+      var html = document.documentElement;
+      if (mode === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
+    }
+    function setTheme(mode) {
+      try { localStorage.setItem('teamhub_theme', mode); } catch (e) {}
+      applyTheme(mode);
+    }
+    (function() {
+      var saved = 'dark';
+      try { saved = localStorage.getItem('teamhub_theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+    })();
+
+    function switchJoinTab(tab) {
+      ['code', 'qr', 'invite'].forEach(function(t) {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('[data-join-tab]').forEach(function(btn) {
+        var active = btn.getAttribute('data-join-tab') === tab;
+        btn.className = active
+          ? 'px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg'
+          : 'px-gutter-md py-gutter-sm rounded bg-light-surface/80 dark:bg-dark-surface/80 border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg';
+      });
+    }
+    function pasteDemoCode() {
+      var digits = ['4','8','2','9','1','0'];
+      document.querySelectorAll('.otp-box').forEach(function(el, i) { el.value = digits[i]; });
+    }
+    function joinWithCode(code) {
+      var name = document.getElementById('join-name').value.trim() || 'Maya Chen';
+      var err = document.getElementById('join-status-error');
+      var ok = document.getElementById('join-status-success');
+      var foundTeam = code === '482910' ? { id: 'TH-4829', name: 'Nova Robotics', code: '482910' } : null;
+      try {
+        var teams = JSON.parse(localStorage.getItem('teamhub_teams') || '[]');
+        var match = teams.find(function(t) { return t.code === code; });
+        if (match) foundTeam = match;
+      } catch (e) {}
+      if (!foundTeam || code.length !== 6) {
+        err.classList.remove('hidden');
+        ok.classList.add('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      try {
+        localStorage.setItem('teamhub_active_team', JSON.stringify(foundTeam));
+        localStorage.setItem('teamhub_user', JSON.stringify({ name: name, role: 'Member' }));
+      } catch (e) {}
+      document.getElementById('join-success-text').textContent = 'Joined ' + foundTeam.name + ' as Member (' + name + ').';
+      ok.classList.remove('hidden');
+    }
+    function handleJoinSubmit() {
+      var code = Array.from(document.querySelectorAll('.otp-box')).map(function(i) { return i.value.trim(); }).join('');
+      joinWithCode(code);
+    }
+  </script>
+
+
+</body></html>

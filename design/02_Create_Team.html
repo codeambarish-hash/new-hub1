@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Team — Team Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d42c840b093f81b2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet-dark': '#8B5CF6',
+        'brand-violet-light': '#7C3AED',
+        'brand-indigo': '#6366F1',
+        'brand-cyan-dark': '#22D3EE',
+        'brand-cyan-light': '#0891B2',
+        'success': '#10B981',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'primary-10': '#25005A',
+        'primary-20': '#3F008E',
+        'primary-40': '#732EE4',
+        'primary-80': '#D2BBFF',
+        'primary-90': '#EADDFF',
+        'primary-95': '#F7EDFF',
+        'secondary-10': '#07006C',
+        'secondary-30': '#2F2EBE',
+        'secondary-90': '#E1E0FF',
+        'tertiary-10': '#001F28',
+        'tertiary-30': '#004E61',
+        'tertiary-90': '#B7EAFF',
+        'neutral-10': '#0B1C30',
+        'neutral-20': '#213145',
+        'neutral-80': '#B7C8E1',
+        'neutral-90': '#D3E4FE',
+        'neutral-95': '#EAF1FF',
+        'error-10': '#410002',
+        'error-40': '#BA1A1A',
+        'error-90': '#FFDAD6',
+        'light-background': '#F6F7FC',
+        'light-surface': '#FFFFFF',
+        'light-surface-container': '#EFF1F9',
+        'light-primary': '#7C3AED',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#494BD6',
+        'light-on-secondary': '#FFFFFF',
+        'light-accent': '#0891B2',
+        'light-on-accent': '#1E1E1E',
+        'light-on-surface': '#17172A',
+        'light-on-surface-muted': '#64748B',
+        'light-outline': '#CBD5E1',
+        'dark-background': '#090B16',
+        'dark-surface': '#111529',
+        'dark-surface-container': '#181D38',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#090B16',
+        'dark-secondary': '#6366F1',
+        'dark-on-secondary': '#06070E',
+        'dark-accent': '#22D3EE',
+        'dark-on-accent': '#090B16',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-outline': '#2A3154',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(139, 92, 246, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(34, 211, 238, 0.09) 0%, transparent 45%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body ambient-bg transition-colors duration-surface-enter">
+  <div class="min-h-screen flex flex-col max-w-5xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg">
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-gutter-md pb-gutter-lg">
+      <a href="../onboarding/Onboarding.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface/80 dark:bg-dark-surface/80 backdrop-blur-md border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to Onboarding</span>
+      </a>
+
+      <div class="inline-flex items-center rounded bg-light-surface/80 dark:bg-dark-surface/80 backdrop-blur-md border border-light-outline/80 dark:border-dark-outline p-gutter-xs" role="group" aria-label="Theme switcher">
+        <button type="button" onclick="setTheme(&#39;light&#39;)" data-theme-btn="light" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" aria-label="Light mode">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+        </button>
+        <button type="button" onclick="setTheme(&#39;dark&#39;)" data-theme-btn="dark" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary" aria-label="Dark mode">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+      <div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Create a Team Workspace</h1>
+        <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted mt-gutter-xs" data-design-text-token="body-md">
+          Set up your workspace in seconds. A unique 6-digit joining code and QR invite will be generated automatically.
+        </p>
+      </div>
+
+      <!-- Wizard Form Card -->
+      <section id="wizard-form-section" class="rounded-xl bg-light-surface/85 dark:bg-dark-surface/80 backdrop-blur-xl border border-light-outline/80 dark:border-dark-outline p-gutter-lg md:p-gutter-xl shadow-lg">
+        <form id="create-team-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg" novalidate>
+          <!-- Team Name -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Team name *</span>
+            <input id="team-name" type="text" required placeholder="e.g., Nova Robotics" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+          </label>
+
+          <!-- Team Category -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Team category *</span>
+            <select id="team-category" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+              <option value="College Project">College Project</option>
+              <option value="Hackathon">Hackathon</option>
+              <option value="Study Group">Study Group</option>
+              <option value="Startup">Startup</option>
+              <option value="Professional Organization">Professional Organization</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <!-- Team Description -->
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Team description</span>
+            <textarea id="team-desc" rows="2" placeholder="What are you building or collaborating on?" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent"></textarea>
+          </label>
+
+          <!-- Owner Display Name -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Your display name (Owner) *</span>
+            <input id="owner-name" type="text" required placeholder="e.g., Alex Rivera" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+          </label>
+
+          <!-- Owner Email (optional) -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Owner email (optional)</span>
+            <input id="owner-email" type="email" placeholder="alex@university.edu" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+          </label>
+
+          <!-- Team Size / Member Limit -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Team size / member limit</span>
+            <select id="team-limit" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-accent dark:focus:ring-dark-accent">
+              <option value="5">Up to 5 members</option>
+              <option value="12" selected>Up to 12 members</option>
+              <option value="25">Up to 25 members</option>
+              <option value="50">Up to 50 members</option>
+            </select>
+          </label>
+
+          <!-- Team Logo Upload -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Team logo</span>
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4xrwwq6-3Iez7YadVZjJDYtttV_21wSLYw23SOPC3tgvlMB9WGuc-32So8_z0T-5OANeVo3mq_QumfRdeYc7N7RjFKPqL97arPPHQG0jwm6hfm2BBg1I6hmkNEk6L-uygi6iCn1xsPzcYRFxvwrr1obuILEc56B4IyoLUw1DVoE2kspb0J68rOl4f6TjEBKyCQIP_ycONkPgVEjvVrfQmWmo4HnFeDNOdYv3Jj4XYjyL-EYEkSEQL" alt="Team logo preview" class="w-11 h-11 rounded-md object-cover border border-light-outline dark:border-dark-outline" data-stitch-original-src="20c61a5662277b69===../../images/team_logo_nova.jpg">
+              <label class="cursor-pointer inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                <span data-design-text-token="label-lg">Upload Logo</span>
+                <input type="file" accept="image/*" class="hidden">
+              </label>
+            </div>
+          </div>
+
+          <!-- Team Privacy -->
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Team privacy</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container/70 dark:bg-dark-surface-container/70 border border-light-outline dark:border-dark-outline cursor-pointer">
+                <input type="radio" name="privacy" value="Private team" checked class="mt-1 text-light-primary dark:text-dark-primary focus:ring-light-accent dark:focus:ring-dark-accent">
+                <div>
+                  <span class="block font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Private team</span>
+                  <span class="block font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Only members with the 6-digit code can join.</span>
+                </div>
+              </label>
+              <label class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container/70 dark:bg-dark-surface-container/70 border border-light-outline dark:border-dark-outline cursor-pointer">
+                <input type="radio" name="privacy" value="Invitation-only team" class="mt-1 text-light-primary dark:text-dark-primary focus:ring-light-accent dark:focus:ring-dark-accent">
+                <div>
+                  <span class="block font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Invitation-only team</span>
+                  <span class="block font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">New join requests require owner approval.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Form Error Banner -->
+          <div id="form-error" role="alert" class="hidden md:col-span-2 rounded-md bg-error/15 border border-error/40 px-gutter-md py-gutter-sm font-body text-body-md text-error-40 dark:text-error-90">
+            Please enter both a Team name and your Display name to continue.
+          </div>
+
+          <!-- Actions -->
+          <div class="md:col-span-2 flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-md border-t border-light-outline/60 dark:border-dark-outline/60">
+            <a href="../onboarding/Onboarding.html" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-surface/80 dark:bg-dark-surface/80 border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </a>
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+              <span data-design-text-token="label-lg">Create Team</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Success State (Shown after creation) -->
+      <section id="create-success-section" class="hidden rounded-xl bg-light-surface/85 dark:bg-dark-surface/80 backdrop-blur-xl border border-light-primary/60 dark:border-dark-primary/60 p-gutter-lg md:p-gutter-xl shadow-xl">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline/60 dark:border-dark-outline/60">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-success/20 text-success flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check_circle</span>
+            </div>
+            <div>
+              <h2 id="created-team-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Team Created Successfully</h2>
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Share these credentials with your teammates in this browser.</p>
+            </div>
+          </div>
+          <a href="../main-dashboard/MainDashboard.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Go to Team Dashboard</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg pt-gutter-lg">
+          <div class="rounded-lg bg-light-surface-container/80 dark:bg-dark-surface-container/80 border border-light-outline dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">6-Digit Joining Code</span>
+            <span id="generated-code" class="font-mono text-headline-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-md">482910</span>
+            <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Saved locally in browser</span>
+          </div>
+
+          <div class="rounded-lg bg-light-surface-container/80 dark:bg-dark-surface-container/80 border border-light-outline dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Team ID &amp; Invite Link</span>
+            <span id="generated-id" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">TH-9402</span>
+            <span id="generated-link" class="font-mono text-label-sm text-light-accent dark:text-dark-accent break-all" data-design-text-token="label-sm">teamhub.local/join/482910</span>
+          </div>
+
+          <div class="rounded-lg bg-light-surface-container/80 dark:bg-dark-surface-container/80 border border-light-outline dark:border-dark-outline p-gutter-md flex items-center gap-gutter-md">
+            <div class="w-16 h-16 rounded bg-light-surface p-gutter-xs flex items-center justify-center border border-light-outline" aria-label="Team QR Code">
+              <span class="material-symbols-outlined text-[48px] text-light-on-surface" aria-hidden="true">qr_code_2</span>
+            </div>
+            <div>
+              <span class="block font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">QR Invite Ready</span>
+              <span class="block font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Scan in Join Team</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function applyTheme(mode) {
+      var html = document.documentElement;
+      if (mode === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
+      document.querySelectorAll('[data-theme-btn]').forEach(function(btn) {
+        var active = btn.getAttribute('data-theme-btn') === mode;
+        btn.className = active
+          ? 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+          : 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted';
+      });
+    }
+    function setTheme(mode) {
+      try { localStorage.setItem('teamhub_theme', mode); } catch (e) {}
+      applyTheme(mode);
+    }
+    (function() {
+      var saved = 'dark';
+      try { saved = localStorage.getItem('teamhub_theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+    })();
+
+    document.getElementById('create-team-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('team-name').value.trim();
+      var owner = document.getElementById('owner-name').value.trim();
+      var err = document.getElementById('form-error');
+      if (!name || !owner) {
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      var code = String(Math.floor(100000 + Math.random() * 900000));
+      var id = 'TH-' + String(Math.floor(1000 + Math.random() * 9000));
+      var team = {
+        id: id,
+        name: name,
+        category: document.getElementById('team-category').value,
+        description: document.getElementById('team-desc').value.trim() || 'Collaborative team workspace.',
+        owner: owner,
+        email: document.getElementById('owner-email').value.trim(),
+        limit: document.getElementById('team-limit').value,
+        code: code
+      };
+      try {
+        var teams = JSON.parse(localStorage.getItem('teamhub_teams') || '[]');
+        teams.push(team);
+        localStorage.setItem('teamhub_teams', JSON.stringify(teams));
+        localStorage.setItem('teamhub_active_team', JSON.stringify(team));
+        localStorage.setItem('teamhub_user', JSON.stringify({ name: owner, role: 'Team Owner' }));
+      } catch (ex) {}
+      document.getElementById('generated-code').textContent = code;
+      document.getElementById('generated-id').textContent = id;
+      document.getElementById('generated-link').textContent = 'teamhub.local/join/' + code;
+      document.getElementById('created-team-heading').textContent = name + ' is ready';
+      document.getElementById('wizard-form-section').classList.add('hidden');
+      document.getElementById('create-success-section').classList.remove('hidden');
+    });
+  </script>
+
+
+</body></html>
