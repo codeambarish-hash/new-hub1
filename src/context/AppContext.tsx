@@ -1,6 +1,9 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
   ActionResult,
+  ActivityCategory,
+  ActivityEventType,
+  ActivityLogEntry,
   AppState,
   JoinRequest,
   MemberRole,
@@ -128,6 +131,31 @@ interface AppContextValue {
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
+
+function makeActivityEntry(input: {
+  teamId: string;
+  category: ActivityCategory;
+  type: ActivityEventType;
+  actorId?: string;
+  title: string;
+  detail?: string;
+  createdAt?: string;
+}): ActivityLogEntry {
+  return {
+    id: generateId('act'),
+    teamId: input.teamId,
+    category: input.category,
+    type: input.type,
+    actorId: input.actorId,
+    title: input.title,
+    detail: input.detail,
+    createdAt: input.createdAt || new Date().toISOString(),
+  };
+}
+
+function prependActivity(list: ActivityLogEntry[], entry: ActivityLogEntry): ActivityLogEntry[] {
+  return [entry, ...list].slice(0, 200);
+}
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const { showToast } = useToast();
@@ -304,6 +332,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       tasks: [...demo.tasks, ...prev.tasks],
       todos: [...demo.todos, ...prev.todos],
       payments: [...demo.payments, ...prev.payments],
+      activityLog: [...demo.activityLog, ...prev.activityLog],
       preferences: prev.preferences,
     }));
     showToast('Loaded local demo workspace (Northstar Product Studio).');
@@ -413,6 +442,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         memberships: [...prev.memberships, ownerMembership],
         tasks: [...prev.tasks, welcomeTask],
         todos: [...prev.todos, welcomeTodo],
+        activityLog: prependActivity(
+          prev.activityLog,
+          makeActivityEntry({
+            teamId: newTeam.id,
+            category: 'project',
+            type: 'project_created',
+            actorId: currentUser.id,
+            title: `Created project workspace "${name}"`,
+            detail: `Capacity ${input.sizeLimit} · Code ${code.slice(0, 3)} ${code.slice(3)}`,
+            createdAt: now,
+          })
+        ),
         session: { userId: currentUser.id, activeTeamId: newTeam.id },
       }));
       showToast(`Team "${name}" created with code ${code}.`);
@@ -576,6 +617,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           },
           ...prev.invitations,
         ],
+        activityLog: prependActivity(
+          prev.activityLog,
+          makeActivityEntry({
+            teamId: activeTeam.id,
+            category: 'member',
+            type: 'member_invited',
+            actorId: currentUser.id,
+            title: `Prepared invitation for ${normalized}`,
+            detail: `Invite code ${activeTeam.code.slice(0, 3)} ${activeTeam.code.slice(3)}`,
+          })
+        ),
       }));
       showToast(`Invitation prepared for ${normalized}.`);
       return { ok: true };
@@ -664,7 +716,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
                 joinedAt: now,
               },
             ];
-        return { ...prev, users, memberships };
+        return {
+          ...prev,
+          users,
+          memberships,
+          activityLog: prependActivity(
+            prev.activityLog,
+            makeActivityEntry({
+              teamId: activeTeam.id,
+              category: 'member',
+              type: 'member_added',
+              actorId: currentUser?.id,
+              title: `Added ${name} to ${activeTeam.name}`,
+              detail: `Role assigned: ${input.role === 'admin' ? 'Admin' : 'Member'}`,
+              createdAt: now,
+            })
+          ),
+        };
       });
       showToast(`${name} added to ${activeTeam.name}.`);
       return { ok: true };
@@ -718,7 +786,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             ];
           }
         }
-        return { ...prev, joinRequests, memberships };
+        const requesterName =
+          prev.users.find((u) => u.id === req.userId)?.name || 'Team member';
+        return {
+          ...prev,
+          joinRequests,
+          memberships,
+          activityLog: prependActivity(
+            prev.activityLog,
+            makeActivityEntry({
+              teamId: activeTeam.id,
+              category: 'member',
+              type: decision === 'approved' ? 'member_approved' : 'member_rejected',
+              actorId: currentUser?.id,
+              title:
+                decision === 'approved'
+                  ? `Approved ${requesterName}'s join request`
+                  : `Rejected ${requesterName}'s join request`,
+              detail: decision === 'approved' ? 'Added as active team member' : undefined,
+              createdAt: now,
+            })
+          ),
+        };
       });
       showToast(decision === 'approved' ? 'Join request approved.' : 'Join request rejected.', 'info');
       return { ok: true };
@@ -741,10 +830,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return { ok: false, error: 'Cannot demote the only team owner.' };
       }
 
-      commitState((prev) => ({
-        ...prev,
-        memberships: prev.memberships.map((m) => (m.id === membershipId ? { ...m, role } : m)),
-      }));
+      commitState((prev) => {
+        const targetUser = prev.users.find((u) => u.id === target.userId);
+        return {
+          ...prev,
+          memberships: prev.memberships.map((m) => (m.id === membershipId ? { ...m, role } : m)),
+          activityLog: prependActivity(
+            prev.activityLog,
+            makeActivityEntry({
+              teamId: activeTeam.id,
+              category: 'member',
+              type: 'member_role_changed',
+              actorId: currentUser?.id,
+              title: `Updated ${targetUser?.name || 'member'}'s role to ${role}`,
+              detail: 'Team directory permissions updated',
+            })
+          ),
+        };
+      });
       showToast(`Member role updated to ${role}.`);
       return { ok: true };
     },
@@ -766,12 +869,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return { ok: false, error: 'Cannot remove the only owner of the team.' };
       }
 
-      commitState((prev) => ({
-        ...prev,
-        memberships: prev.memberships.map((m) =>
-          m.id === membershipId ? { ...m, status: 'removed' } : m
-        ),
-      }));
+      commitState((prev) => {
+        const targetUser = prev.users.find((u) => u.id === target.userId);
+        return {
+          ...prev,
+          memberships: prev.memberships.map((m) =>
+            m.id === membershipId ? { ...m, status: 'removed' } : m
+          ),
+          activityLog: prependActivity(
+            prev.activityLog,
+            makeActivityEntry({
+              teamId: activeTeam.id,
+              category: 'member',
+              type: 'member_removed',
+              actorId: currentUser?.id,
+              title: `Removed ${targetUser?.name || 'member'} from ${activeTeam.name}`,
+              detail: 'Membership marked removed',
+            })
+          ),
+        };
+      });
       showToast('Member marked as removed.', 'info');
       return { ok: true };
     },
@@ -808,6 +925,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
                 updatedAt: new Date().toISOString(),
               }
             : t
+        ),
+        activityLog: prependActivity(
+          prev.activityLog,
+          makeActivityEntry({
+            teamId: activeTeam.id,
+            category: 'project',
+            type: 'project_updated',
+            actorId: currentUser?.id,
+            title: `Updated project settings for "${name}"`,
+            detail: `Member capacity set to ${input.sizeLimit}`,
+          })
         ),
       }));
       showToast('Team details saved.');
@@ -847,6 +975,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       commitState((prev) => ({
         ...prev,
         todos: [item, ...prev.todos],
+        activityLog: prependActivity(
+          prev.activityLog,
+          makeActivityEntry({
+            teamId: activeTeam.id,
+            category: 'task',
+            type: 'todo_created',
+            actorId: currentUser.id,
+            title: `Added to-do "${item.title}"`,
+            detail: `${item.priority.charAt(0).toUpperCase() + item.priority.slice(1)} priority`,
+            createdAt: now,
+          })
+        ),
       }));
       showToast('Added to your To-Do List.');
       return { ok: true, data: item };
@@ -890,17 +1030,37 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const toggleTodo = useCallback(
     (todoId: string): ActionResult => {
       if (!activeTeam) return { ok: false, error: 'No active workspace.' };
-      commitState((prev) => ({
-        ...prev,
-        todos: prev.todos.map((item) =>
-          item.id === todoId && item.teamId === activeTeam.id
-            ? { ...item, completed: !item.completed, updatedAt: new Date().toISOString() }
-            : item
-        ),
-      }));
+      commitState((prev) => {
+        const target = prev.todos.find((item) => item.id === todoId && item.teamId === activeTeam.id);
+        if (!target) return prev;
+        const nextCompleted = !target.completed;
+        const now = new Date().toISOString();
+        return {
+          ...prev,
+          todos: prev.todos.map((item) =>
+            item.id === todoId && item.teamId === activeTeam.id
+              ? { ...item, completed: nextCompleted, updatedAt: now }
+              : item
+          ),
+          activityLog: prependActivity(
+            prev.activityLog,
+            makeActivityEntry({
+              teamId: activeTeam.id,
+              category: 'task',
+              type: nextCompleted ? 'todo_completed' : 'todo_reopened',
+              actorId: currentUser?.id,
+              title: nextCompleted
+                ? `Completed to-do "${target.title}"`
+                : `Reopened to-do "${target.title}"`,
+              detail: `${target.priority.charAt(0).toUpperCase() + target.priority.slice(1)} priority`,
+              createdAt: now,
+            })
+          ),
+        };
+      });
       return { ok: true };
     },
-    [activeTeam, commitState]
+    [activeTeam, currentUser?.id, commitState]
   );
 
   const deleteTodo = useCallback(
@@ -958,6 +1118,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       commitState((prev) => ({
         ...prev,
         tasks: [task, ...prev.tasks],
+        activityLog: prependActivity(
+          prev.activityLog,
+          makeActivityEntry({
+            teamId: activeTeam.id,
+            category: 'task',
+            type: 'task_created',
+            actorId: currentUser.id,
+            title: `Created task "${task.title}"`,
+            detail: `${task.priority.charAt(0).toUpperCase() + task.priority.slice(1)} priority`,
+            createdAt: now,
+          })
+        ),
       }));
       showToast('Task added.');
       return { ok: true, data: task };
@@ -990,19 +1162,54 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return { ok: false, error: 'Task title cannot be empty.' };
       }
 
-      commitState((prev) => ({
-        ...prev,
-        tasks: prev.tasks.map((t) =>
-          t.id === taskId
-            ? {
-                ...t,
-                ...updates,
-                title: updates.title !== undefined ? updates.title.trim() : t.title,
-                updatedAt: new Date().toISOString(),
-              }
-            : t
-        ),
-      }));
+      commitState((prev) => {
+        const now = new Date().toISOString();
+        const nextTitle = updates.title !== undefined ? updates.title.trim() : existing.title;
+        let nextActivity = prev.activityLog;
+        if (updates.status && updates.status !== existing.status) {
+          if (updates.status === 'done') {
+            nextActivity = prependActivity(
+              prev.activityLog,
+              makeActivityEntry({
+                teamId: activeTeam.id,
+                category: 'task',
+                type: 'task_completed',
+                actorId: currentUser.id,
+                title: `Completed task "${nextTitle}"`,
+                detail: 'Marked done on team checklist',
+                createdAt: now,
+              })
+            );
+          } else if (existing.status === 'done') {
+            nextActivity = prependActivity(
+              prev.activityLog,
+              makeActivityEntry({
+                teamId: activeTeam.id,
+                category: 'task',
+                type: 'task_reopened',
+                actorId: currentUser.id,
+                title: `Reopened task "${nextTitle}"`,
+                detail: updates.status === 'in-progress' ? 'Moved to In progress' : 'Moved to To do',
+                createdAt: now,
+              })
+            );
+          }
+        }
+        return {
+          ...prev,
+          tasks: prev.tasks.map((t) =>
+            t.id === taskId
+              ? {
+                  ...t,
+                  ...updates,
+                  title: nextTitle,
+                  updatedAt: now,
+                }
+              : t
+          ),
+          activityLog: nextActivity,
+        };
+      });
       return { ok: true };
     },
     [currentUser, activeTeam, activeMembership, state.tasks, commitState]
@@ -1073,6 +1280,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       commitState((prev) => ({
         ...prev,
         payments: [record, ...prev.payments],
+        activityLog: prependActivity(
+          prev.activityLog,
+          makeActivityEntry({
+            teamId: activeTeam.id,
+            category: 'payment',
+            type: 'payment_recorded',
+            actorId: currentUser.id,
+            title: `Logged payment "${record.title}" (${record.currency} ${record.amount.toFixed(2)})`,
+            detail: `Shared across ${record.sharedWith.length} member${record.sharedWith.length === 1 ? '' : 's'}`,
+            createdAt: record.createdAt,
+          })
+        ),
       }));
       showToast(`Recorded "${title}" (${record.currency} ${record.amount.toFixed(2)}).`);
       return { ok: true, data: record };
@@ -1097,18 +1316,36 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return { ok: false, error: 'Only the owner, admin, or record creator can update this status.' };
       }
 
-      commitState((prev) => ({
-        ...prev,
-        payments: prev.payments.map((p) =>
-          p.id === paymentId
-            ? {
-                ...p,
-                status,
-                settledAt: status === 'settled' ? new Date().toISOString() : undefined,
-              }
-            : p
-        ),
-      }));
+      commitState((prev) => {
+        const now = new Date().toISOString();
+        return {
+          ...prev,
+          payments: prev.payments.map((p) =>
+            p.id === paymentId
+              ? {
+                  ...p,
+                  status,
+                  settledAt: status === 'settled' ? now : undefined,
+                }
+              : p
+          ),
+          activityLog:
+            status === 'settled'
+              ? prependActivity(
+                  prev.activityLog,
+                  makeActivityEntry({
+                    teamId: activeTeam.id,
+                    category: 'payment',
+                    type: 'payment_settled',
+                    actorId: currentUser.id,
+                    title: `Settled "${existing.title}" (${existing.currency} ${existing.amount.toFixed(2)})`,
+                    detail: 'Marked reimbursed in Payments',
+                    createdAt: now,
+                  })
+                )
+              : prev.activityLog,
+        };
+      });
       showToast(`Payment marked as ${status}.`);
       return { ok: true };
     },

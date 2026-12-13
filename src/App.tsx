@@ -12,6 +12,7 @@ import { JoinRequestStatusPage } from './pages/JoinRequestStatusPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { TodosPage } from './pages/TodosPage';
 import { TasksPage } from './pages/TasksPage';
+import { ActivityPage } from './pages/ActivityPage';
 import { TeamPage } from './pages/TeamPage';
 import { InvitePage } from './pages/InvitePage';
 import { PaymentsPage } from './pages/PaymentsPage';
@@ -151,6 +152,14 @@ function AppRoutes() {
         element={
           <RequireTeam>
             <TasksPage />
+          </RequireTeam>
+        }
+      />
+      <Route
+        path="/activity"
+        element={
+          <RequireTeam>
+            <ActivityPage />
           </RequireTeam>
         }
       />

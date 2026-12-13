@@ -11,17 +11,21 @@ import {
   Check,
   X,
   Calendar,
+  History,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
   Avatar,
   EmptyState,
   PageHeader,
+  PriorityBadge,
   StatCard,
   StatusBadge,
   formatCode,
   formatShortDate,
 } from '../components/ui';
+import { PriorityLevel } from '../types';
+import { formatRelativeTime, getActivityVisual } from './ActivityPage';
 
 export function DashboardPage() {
   const {
@@ -36,6 +40,7 @@ export function DashboardPage() {
   const navigate = useNavigate();
 
   const [quickTodoTitle, setQuickTodoTitle] = useState('');
+  const [quickTodoPriority, setQuickTodoPriority] = useState<PriorityLevel>('medium');
 
   if (!activeTeam || !currentUser) return null;
 
@@ -78,6 +83,15 @@ export function DashboardPage() {
     .reduce((sum, p) => sum + p.amount, 0);
   const primaryCurrency = teamPayments[0]?.currency || 'USD';
 
+  const recentActivity = useMemo(
+    () =>
+      (state.activityLog || [])
+        .filter((entry) => entry.teamId === activeTeam.id)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .slice(0, 6),
+    [state.activityLog, activeTeam.id]
+  );
+
   const getUser = (id?: string) => state.users.find((u) => u.id === id);
 
   const handleQuickAddTodo = (e: React.FormEvent) => {
@@ -86,9 +100,12 @@ export function DashboardPage() {
     const res = addTodo({
       title: quickTodoTitle,
       category: 'personal',
-      priority: 'medium',
+      priority: quickTodoPriority,
     });
-    if (res.ok) setQuickTodoTitle('');
+    if (res.ok) {
+      setQuickTodoTitle('');
+      setQuickTodoPriority('medium');
+    }
   };
 
   return (
@@ -259,7 +276,7 @@ export function DashboardPage() {
             </button>
           </div>
 
-          <form onSubmit={handleQuickAddTodo} className="flex gap-2">
+          <form onSubmit={handleQuickAddTodo} className="flex flex-col sm:flex-row gap-2">
             <input
               type="text"
               value={quickTodoTitle}
@@ -268,12 +285,24 @@ export function DashboardPage() {
               aria-label="Quick add to-do item"
               className="flex-1 min-h-[40px] rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
-            <button
-              type="submit"
-              className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium whitespace-nowrap cursor-pointer"
-            >
-              Add
-            </button>
+            <div className="flex gap-2">
+              <select
+                aria-label="Quick add to-do priority"
+                value={quickTodoPriority}
+                onChange={(e) => setQuickTodoPriority(e.target.value as PriorityLevel)}
+                className="min-h-[40px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="high">High priority</option>
+                <option value="medium">Medium priority</option>
+                <option value="low">Low priority</option>
+              </select>
+              <button
+                type="submit"
+                className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium whitespace-nowrap cursor-pointer"
+              >
+                Add
+              </button>
+            </div>
           </form>
 
           {openTodos.length === 0 ? (
@@ -326,16 +355,7 @@ export function DashboardPage() {
                         </div>
                       </div>
                     </label>
-                    <StatusBadge
-                      label={item.priority}
-                      tone={
-                        item.priority === 'high'
-                          ? 'red'
-                          : item.priority === 'medium'
-                            ? 'amber'
-                            : 'gray'
-                      }
-                    />
+                    <PriorityBadge priority={item.priority} />
                   </li>
                 );
               })}
@@ -460,6 +480,70 @@ export function DashboardPage() {
           </section>
         </div>
       </div>
+
+      {/* Team Activity Log & Timeline Feed */}
+      <section className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <History className="w-4 h-4" aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                Team Activity Timeline
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Recent task completions, project creation, and team member updates.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate('/activity')}
+            className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap cursor-pointer"
+          >
+            <span>View full timeline</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        {recentActivity.length === 0 ? (
+          <p className="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
+            No activity logged yet. Complete a task or add a team member to start your timeline.
+          </p>
+        ) : (
+          <ol className="relative border-l border-slate-200 dark:border-slate-800 ml-3.5 space-y-4">
+            {recentActivity.map((entry) => {
+              const actor = getUser(entry.actorId);
+              const { Icon, nodeClass, badgeLabel, badgeTone } = getActivityVisual(entry.type);
+              return (
+                <li key={entry.id} className="pl-6 relative">
+                  <span
+                    className={`absolute -left-3.5 top-0.5 w-7 h-7 rounded-full border flex items-center justify-center ${nodeClass}`}
+                  >
+                    <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                        {entry.title}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {actor ? `${actor.name} · ` : ''}
+                        {entry.detail ? `${entry.detail} · ` : ''}
+                        <span className="tabular-nums">{formatRelativeTime(entry.createdAt)}</span>
+                      </p>
+                    </div>
+                    <div className="shrink-0 self-start sm:self-center">
+                      <StatusBadge label={badgeLabel} tone={badgeTone} />
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </section>
     </div>
   );
 }

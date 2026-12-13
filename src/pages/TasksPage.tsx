@@ -16,6 +16,7 @@ import {
   EmptyState,
   FormField,
   PageHeader,
+  PriorityBadge,
   StatusBadge,
   formatShortDate,
 } from '../components/ui';
@@ -325,16 +326,7 @@ export function TasksPage() {
                     <option value="in-progress">In progress</option>
                     <option value="done">Done</option>
                   </select>
-                  <StatusBadge
-                    label={task.priority}
-                    tone={
-                      task.priority === 'high'
-                        ? 'red'
-                        : task.priority === 'medium'
-                          ? 'amber'
-                          : 'gray'
-                    }
-                  />
+                  <PriorityBadge priority={task.priority} />
                   <button
                     type="button"
                     onClick={() => openEditModal(task)}
@@ -391,14 +383,17 @@ export function TasksPage() {
                       {task.title}
                     </span>
                   </label>
-                  <button
-                    type="button"
-                    onClick={() => deleteTask(task.id)}
-                    aria-label={`Delete ${task.title}`}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 cursor-pointer"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <PriorityBadge priority={task.priority} />
+                    <button
+                      type="button"
+                      onClick={() => deleteTask(task.id)}
+                      aria-label={`Delete ${task.title}`}
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

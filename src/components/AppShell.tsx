@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   ListTodo,
   CheckSquare,
+  History,
   Users,
   UserPlus,
   Wallet,
@@ -11,7 +12,7 @@ import {
   ChevronsUpDown,
   Plus,
   LogIn,
-  Menu,
+  Equal,
   X,
   LogOut,
   Layers,
@@ -30,8 +31,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     signOut,
   } = useApp();
   const navigate = useNavigate();
+  const location = useLocation();
   const [teamMenuOpen, setTeamMenuOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [quickNavOpen, setQuickNavOpen] = useState(false);
+
+  // Close quick nav drawer on Escape key
+  useEffect(() => {
+    if (!quickNavOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setQuickNavOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [quickNavOpen]);
+
+  // Close drawer on route change
+  useEffect(() => {
+    setQuickNavOpen(false);
+  }, [location.pathname]);
 
   const openTodoCount = activeTeam
     ? state.todos.filter((t) => t.teamId === activeTeam.id && !t.completed).length
@@ -42,16 +59,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pendingReqCount = activeTeam
     ? state.joinRequests.filter((r) => r.teamId === activeTeam.id && r.status === 'pending').length
     : 0;
+  const activityCount = activeTeam
+    ? (state.activityLog || []).filter((a) => a.teamId === activeTeam.id).length
+    : 0;
 
   const navItems = [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/todos', label: 'To-Do List', icon: ListTodo, badge: openTodoCount },
     { to: '/tasks', label: 'Tasks', icon: CheckSquare, badge: openTaskCount },
+    { to: '/activity', label: 'Activity', icon: History, badge: activityCount || undefined },
     { to: '/team', label: 'Team', icon: Users, badge: pendingReqCount || undefined },
     { to: '/team/invite', label: 'Invite', icon: UserPlus },
     { to: '/payments', label: 'Payments', icon: Wallet },
     { to: '/settings', label: 'Settings', icon: Settings },
   ];
+
+  const activeNavLabel =
+    navItems.find((item) =>
+      item.to === '/team' ? location.pathname === '/team' : location.pathname.startsWith(item.to)
+    )?.label || 'Workspace';
 
   const handleSignOut = () => {
     signOut();
@@ -204,32 +230,47 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
       </aside>
 
-      {/* Mobile Compact Header */}
-      <header className="lg:hidden sticky top-0 z-20 h-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-md bg-indigo-600 text-white flex items-center justify-center shrink-0">
-            <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+      {/* Main Column with Top-Right "=" Quick Navigation Bar */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <header className="sticky top-0 z-20 h-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+          {/* Left: Brand on mobile, subtle workspace breadcrumb on desktop */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="lg:hidden w-7 h-7 rounded-md bg-indigo-600 text-white flex items-center justify-center shrink-0">
+              <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+            </div>
+            <div className="flex items-center gap-2 min-w-0 text-sm">
+              <span className="font-display font-semibold text-slate-900 dark:text-slate-100 truncate">
+                {activeTeam?.name || 'Team Hub'}
+              </span>
+              <span className="hidden sm:inline text-slate-300 dark:text-slate-700" aria-hidden="true">
+                /
+              </span>
+              <span className="hidden sm:inline text-slate-500 dark:text-slate-400 font-medium truncate">
+                {activeNavLabel}
+              </span>
+            </div>
           </div>
-          <span className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">
-            {activeTeam?.name || 'Team Hub'}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={() => setMoreOpen(true)}
-          aria-label="Open menu"
-          className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-        >
-          <Menu className="w-5 h-5" aria-hidden="true" />
-        </button>
-      </header>
 
-      {/* Main Content Viewport */}
-      <main className="flex-1 min-w-0 pb-20 lg:pb-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">{children}</div>
-      </main>
+          {/* Right Top Corner: Clean "=" Icon Button for Easy Navigation */}
+          <button
+            type="button"
+            onClick={() => setQuickNavOpen(true)}
+            aria-label="Open quick navigation menu"
+            aria-expanded={quickNavOpen}
+            title="Quick navigation"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/40 shadow-2xs transition-colors cursor-pointer shrink-0"
+          >
+            <Equal className="w-5 h-5 stroke-[2.25]" aria-hidden="true" />
+          </button>
+        </header>
 
-      {/* Mobile Bottom Navigation (Dashboard, To-Do, Tasks, More) */}
+        {/* Main Content Viewport */}
+        <main className="flex-1 min-w-0 pb-20 lg:pb-10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">{children}</div>
+        </main>
+      </div>
+
+      {/* Mobile Bottom Navigation (Dashboard, To-Do, Activity, More "=") */}
       <nav
         aria-label="Mobile navigation"
         className="lg:hidden fixed bottom-0 inset-x-0 z-20 h-15 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 grid grid-cols-4"
@@ -237,7 +278,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {[
           { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
           { to: '/todos', label: 'To-Do', icon: ListTodo },
-          { to: '/tasks', label: 'Tasks', icon: CheckSquare },
+          { to: '/activity', label: 'Activity', icon: History },
         ].map((item) => {
           const Icon = item.icon;
           return (
@@ -259,37 +300,58 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         })}
         <button
           type="button"
-          onClick={() => setMoreOpen(true)}
+          onClick={() => setQuickNavOpen(true)}
           className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 cursor-pointer"
         >
-          <Menu className="w-5 h-5" aria-hidden="true" />
-          <span>More</span>
+          <Equal className="w-5 h-5" aria-hidden="true" />
+          <span>Menu</span>
         </button>
       </nav>
 
-      {/* Mobile More Drawer */}
-      {moreOpen && (
+      {/* Right-Side Quick Navigation Drawer (triggered by top-right "=" icon on Desktop & Mobile) */}
+      {quickNavOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="More navigation"
-          className="lg:hidden fixed inset-0 z-40 bg-slate-950/60 flex justify-end"
+          aria-label="Quick navigation menu"
+          className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[1px] flex justify-end"
+          onClick={() => setQuickNavOpen(false)}
         >
-          <div className="w-72 max-w-[85vw] bg-white dark:bg-slate-900 h-full p-5 flex flex-col justify-between shadow-xl">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-80 max-w-[88vw] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 h-full p-5 flex flex-col justify-between shadow-2xl overflow-y-auto"
+          >
             <div className="flex flex-col gap-5">
-              <div className="flex items-center justify-between">
-                <span className="font-display font-bold text-base">Workspace Menu</span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                    <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                  </div>
+                  <span className="font-display font-bold text-base truncate">Quick Navigation</span>
+                </div>
                 <button
                   type="button"
-                  onClick={() => setMoreOpen(false)}
-                  aria-label="Close menu"
+                  onClick={() => setQuickNavOpen(false)}
+                  aria-label="Close quick navigation"
                   className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="flex flex-col gap-1">
+              {activeTeam && (
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Active workspace</p>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                    {activeTeam.name}
+                  </p>
+                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
+                    Code {formatCode(activeTeam.code)}
+                  </p>
+                </div>
+              )}
+
+              <nav aria-label="Quick navigation links" className="flex flex-col gap-1">
                 {navItems.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -297,30 +359,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       key={item.to}
                       to={item.to}
                       end={item.to === '/team'}
-                      onClick={() => setMoreOpen(false)}
+                      onClick={() => setQuickNavOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium ${
+                        `flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                           isActive
                             ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300'
                             : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`
                       }
                     >
-                      <Icon className="w-4 h-4" aria-hidden="true" />
-                      <span>{item.label}</span>
+                      <span className="flex items-center gap-3">
+                        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </span>
+                      {typeof item.badge === 'number' && item.badge > 0 && (
+                        <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                          {item.badge}
+                        </span>
+                      )}
                     </NavLink>
                   );
                 })}
-              </div>
+              </nav>
 
               <div className="border-t border-slate-200 dark:border-slate-800 pt-4 flex flex-col gap-1">
                 <button
                   type="button"
                   onClick={() => {
-                    setMoreOpen(false);
+                    setQuickNavOpen(false);
                     navigate('/teams/new');
                   }}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" aria-hidden="true" />
                   <span>Create new team</span>
@@ -328,10 +397,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => {
-                    setMoreOpen(false);
+                    setQuickNavOpen(false);
                     navigate('/teams/join');
                   }}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   <LogIn className="w-4 h-4" aria-hidden="true" />
                   <span>Join team with code</span>
@@ -342,10 +411,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => {
-                setMoreOpen(false);
+                setQuickNavOpen(false);
                 handleSignOut();
               }}
-              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 cursor-pointer"
+              className="mt-5 flex items-center justify-center gap-2 w-full py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
             >
               <LogOut className="w-4 h-4" aria-hidden="true" />
               <span>Sign out</span>

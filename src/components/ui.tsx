@@ -1,5 +1,7 @@
 import React from 'react';
+import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 import { getInitials } from '../storage/repository';
+import { PriorityLevel } from '../types';
 
 export function Avatar({
   name,
@@ -63,6 +65,43 @@ export function StatusBadge({
       className={`inline-flex items-center px-2 py-0.5 rounded-md border text-xs font-medium whitespace-nowrap ${styles[tone]}`}
     >
       {label}
+    </span>
+  );
+}
+
+export function PriorityBadge({ priority }: { priority: PriorityLevel }) {
+  const config: Record<
+    PriorityLevel,
+    { label: string; className: string; Icon: React.ComponentType<{ className?: string }> }
+  > = {
+    high: {
+      label: 'High',
+      className:
+        'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800/70',
+      Icon: ArrowUp,
+    },
+    medium: {
+      label: 'Medium',
+      className:
+        'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70',
+      Icon: Minus,
+    },
+    low: {
+      label: 'Low',
+      className:
+        'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/70',
+      Icon: ArrowDown,
+    },
+  };
+
+  const { label, className, Icon } = config[priority];
+
+  return (
+    <span
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-xs font-semibold whitespace-nowrap ${className}`}
+    >
+      <Icon className="w-3 h-3 shrink-0" aria-hidden="true" />
+      <span>{label}</span>
     </span>
   );
 }

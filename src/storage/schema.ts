@@ -92,6 +92,34 @@ export const paymentRecordSchema = z.object({
   settledAt: z.string().optional(),
 });
 
+export const activityLogEntrySchema = z.object({
+  id: z.string().min(1),
+  teamId: z.string().min(1),
+  category: z.enum(['task', 'project', 'member', 'payment']),
+  type: z.enum([
+    'project_created',
+    'project_updated',
+    'task_created',
+    'task_completed',
+    'task_reopened',
+    'todo_created',
+    'todo_completed',
+    'todo_reopened',
+    'member_added',
+    'member_approved',
+    'member_rejected',
+    'member_role_changed',
+    'member_removed',
+    'member_invited',
+    'payment_recorded',
+    'payment_settled',
+  ]),
+  actorId: z.string().optional(),
+  title: z.string().min(1).max(240),
+  detail: z.string().max(500).optional(),
+  createdAt: z.string(),
+});
+
 export const appStateSchema = z.object({
   version: z.literal(1),
   users: z.array(userSchema),
@@ -102,6 +130,7 @@ export const appStateSchema = z.object({
   tasks: z.array(taskSchema),
   todos: z.array(todoItemSchema).default([]),
   payments: z.array(paymentRecordSchema),
+  activityLog: z.array(activityLogEntrySchema).default([]),
   session: z
     .object({
       userId: z.string().min(1),

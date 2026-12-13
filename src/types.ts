@@ -107,6 +107,37 @@ export interface PaymentRecord {
   settledAt?: string;
 }
 
+export type ActivityCategory = 'task' | 'project' | 'member' | 'payment';
+
+export type ActivityEventType =
+  | 'project_created'
+  | 'project_updated'
+  | 'task_created'
+  | 'task_completed'
+  | 'task_reopened'
+  | 'todo_created'
+  | 'todo_completed'
+  | 'todo_reopened'
+  | 'member_added'
+  | 'member_approved'
+  | 'member_rejected'
+  | 'member_role_changed'
+  | 'member_removed'
+  | 'member_invited'
+  | 'payment_recorded'
+  | 'payment_settled';
+
+export interface ActivityLogEntry {
+  id: string;
+  teamId: string;
+  category: ActivityCategory;
+  type: ActivityEventType;
+  actorId?: string;
+  title: string;
+  detail?: string;
+  createdAt: string;
+}
+
 export interface AppState {
   version: 1;
   users: User[];
@@ -117,6 +148,7 @@ export interface AppState {
   tasks: Task[];
   todos: TodoItem[];
   payments: PaymentRecord[];
+  activityLog: ActivityLogEntry[];
   session: {
     userId: string;
     activeTeamId?: string;
